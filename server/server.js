@@ -13,7 +13,7 @@ const db = mysql.createConnection({
     database: "pay_slip",
 })
 
-app.get('/',(req,res)=>{
+app.get('/getEmployeeList',(req,res)=>{
     const sql = "SELECT * FROM employees_details";
     db.query(sql,(err,result)=>{
         if(err) return res.status(500).json({Message: "Error inside the server"});

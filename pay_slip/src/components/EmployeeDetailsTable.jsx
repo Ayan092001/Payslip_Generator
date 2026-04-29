@@ -3,6 +3,7 @@ import { Table, Button, Modal, Typography } from "antd";
 import PayslipFormat from "../components/PayslipFormat";
 import { Link, useNavigate } from "react-router-dom";
 
+
 const { Title } = Typography;
 
 export default function EmployeeDetailsTable() {
@@ -11,6 +12,7 @@ export default function EmployeeDetailsTable() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const navigate = useNavigate();
+  const BASE_URL = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     fetchData();
@@ -19,7 +21,7 @@ export default function EmployeeDetailsTable() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8081/");
+      const res = await fetch(`${BASE_URL}/getEmployeeList`);
       const result = await res.json();
       setData(result);
     } catch (err) {
